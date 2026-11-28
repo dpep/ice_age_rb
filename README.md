@@ -6,7 +6,7 @@ IceAge
 Freeze your ENVironment during testing. ENV is reset after each test, making it trivial to maintain test isolation while testing your code with different environment variable values.
 
 
-#### Install
+## Install
 ```ruby
 # Gemfile
 group :test do
@@ -15,7 +15,7 @@ end
 ```
 
 
-#### Usage
+## Usage
 ```ruby
 require 'ice_age'
 
@@ -46,7 +46,8 @@ require 'ice_age/freeze'
 The suite then fails to start, listing each variable that changed after the freeze.
 
 
-#### Inglorious Alternatives
+
+## Inglorious Alternatives
 ```ruby
 before do
   allow(ENV).to receive(:[]).and_call_original
