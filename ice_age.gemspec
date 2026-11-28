@@ -3,7 +3,7 @@ require_relative "lib/ice_age/version"
 Gem::Specification.new do |s|
   s.authors     = ['Daniel Pepper']
   s.description = 'Freeze your ENVironment for testing.'
-  s.files       = `git ls-files * ':!:spec'`.split("\n")
+  s.files       = Dir['lib/**/*.rb'] + %w[CHANGELOG.md LICENSE.txt README.md]
   s.homepage    = 'https://github.com/dpep/ice_age_rb'
   s.license     = 'MIT'
   s.name        = 'ice_age'
