@@ -7,7 +7,12 @@ Freeze your ENVironment during testing. ENV is reset after each test, making it 
 
 
 #### Install
-```gem install ice_age```
+```ruby
+# Gemfile
+group :test do
+  gem 'ice_age'
+end
+```
 
 
 #### Usage
@@ -29,6 +34,16 @@ describe 'Feature' do
   # run tests when feature is disabled
 end
 ```
+
+
+#### Catch ENV changes at load time
+ENV is frozen when the suite starts, so a change made while spec files load (outside a `before` or example block) leaks into every test. To catch these, freeze ENV earlier by requiring `ice_age/freeze` at the top of `spec_helper.rb`:
+
+```ruby
+require 'ice_age/freeze'
+```
+
+The suite then fails to start, listing each variable that changed after the freeze.
 
 
 #### Inglorious Alternatives
@@ -63,7 +78,7 @@ end
 
 # https://github.com/ljkbennett/stub_env
 before do
-  stub_env('key', 'value')
+  stub_env('FEATURE_ENABLED', 'true')
 end
 ```
 
