@@ -1,5 +1,4 @@
 require 'ice_age/version'
-require 'set'
 
 module IceAge
   extend self
@@ -23,7 +22,7 @@ module IceAge
   def endure!
     raise 'not frozen' unless frozen?
 
-    changes = (Set.new(ENV.to_h) - Set.new(@env)).to_h.keys - WHITELIST
+    changes = (ENV.keys | @env.keys).reject { |k| ENV[k] == @env[k] } - WHITELIST
     unless changes.empty?
       msg = changes.map {|k| { k => { @env[k] => ENV[k] } }}.to_s
       raise 'ENV changed after freeze: ' + msg
