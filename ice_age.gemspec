@@ -10,8 +10,6 @@ Gem::Specification.new do |s|
   s.summary     = 'IceAge'
   s.version     = IceAge::VERSION
 
-  s.required_ruby_version = '>= 2.7'
-
   s.add_development_dependency 'debug', '>= 1'
   s.add_development_dependency 'rspec', '>= 3.10'
   s.add_development_dependency 'rspec-debugging'

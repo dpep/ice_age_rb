@@ -30,22 +30,3 @@ jobs:
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-
-  # Oldest supported Ruby. The dev dependencies need a newer Ruby, so run the
-  # specs with plain rspec and skip spec_helper.
-  test-minimum:
-    runs-on: ubuntu-latest
-    name: Ruby 2.7
-
-    steps:
-      - name: clone ${{ github.repository }}
-        uses: actions/checkout@v7
-      - name: setup Ruby 2.7
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "2.7"
-          bundler: none
-      - name: install rspec
-        run: gem install rspec
-      - name: run tests
-        run: rspec --options /dev/null -Ilib -r ice_age
