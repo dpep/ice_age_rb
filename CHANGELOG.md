@@ -1,3 +1,6 @@
+## Unreleased
+- No minimum Ruby version.
+
 ###  v0.2.1  (2026-11-27)
 - Requires Ruby 3.3 or newer.
 - `endure!` detects deleted ENV variables.
